@@ -1,5 +1,5 @@
 //! Where the islands of one screen go.
-use crate::state::State;
+use crate::state::{Pill, State};
 use crate::ui::Ctx;
 use crate::views::bar;
 use smooth_compose::painter::Shared;
@@ -21,6 +21,11 @@ pub fn islands(st: &State, sh: &Shared, ctx: &mut Ctx, grown: Option<(Island, (f
     let mut items: Vec<_> = order.iter().map(|i| Item { kind: *i, w: if *i == Island::Apps { 0.0 } else { bar::size(st, sh, *ctx, *i).0 } }).collect();
     // Keep the user's position in the order even when all favourite apps are closed.
     items.retain(|i| i.kind != Island::Tray || i.w > 0.0);
+    // Switched off, the pill only comes for what passes by itself, or when a panel grows from it.
+    let brief = matches!(st.pill(), Pill::Volume | Pill::Toast | Pill::Shot | Pill::Code);
+    if !st.cfg.bar.pill && !brief && !matches!(grown, Some((Island::Pill, _))) {
+        items.retain(|i| i.kind != Island::Pill);
+    }
     // The apps take what the others leave.
     let n = st.tasks_on(ctx.monitor).len();
     loop {
@@ -143,6 +148,19 @@ mod tests {
         }
         let width = bar::size(&st, &sh, ctx, Island::Tray).0;
         assert!(width > 42.0 && width <= ctx.w * 0.2);
+    }
+
+    #[test]
+    fn a_pill_that_is_switched_off_only_comes_for_a_moment() {
+        let sh = shared();
+        let (mut ctx, mut st) = screen(1920.0, 1080.0);
+        let has_pill = |v: Vec<(Island, Rect)>| v.iter().any(|i| i.0 == Island::Pill);
+        assert!(has_pill(islands(&st, &sh, &mut ctx, None)));
+        st.cfg.bar.pill = false;
+        assert!(!has_pill(islands(&st, &sh, &mut ctx, None)));
+        assert!(has_pill(islands(&st, &sh, &mut ctx, Some((Island::Pill, (456.0, 700.0))))));
+        st.volume_until = Some(std::time::Instant::now() + std::time::Duration::from_secs(60));
+        assert!(has_pill(islands(&st, &sh, &mut ctx, None)));
     }
 
     #[test]
