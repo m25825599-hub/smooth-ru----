@@ -277,6 +277,6 @@ smooth.exe --install    копирует себя в ваши программы
 
 Программа — свободное ПО под [GNU GPL версии 3](LICENSE). `motion`, `shapes` и `compose` можно использовать где угодно
 под MIT или Apache 2.0. Курсоры — [apple_cursor](https://github.com/ful1e5/apple_cursor), GPL-3.0, с изменениями. Шрифт — [Inter](https://github.com/rsms/inter), SIL OFL 1.1.
-Подробнее в [`crates/shell/res/mac`](crates/shell/res/mac/README.md). Данные о погоде — [Open-Meteo](https://open-meteo.com), CC BY 4.0.
+Подробнее в [`crates/shell/res/mac`](crates/shell/res/mac/README.md). Данные о погоде — [Open-Meteo](https://open-meteo.com), CC BY 4.0..
 
 Smooth и Smooth RU — независимые проекты, не связанные с Microsoft и Apple и не одобренные ими. Windows — товарный знак Microsoft, Mac, macOS и San Francisco — Apple.
