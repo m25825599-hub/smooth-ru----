@@ -299,6 +299,12 @@ fn rows(l: &mut List, p: Page) {
                 cfg.bar.layout,
                 |c| c.bar.layout ^= true,
             );
+            l.toggle(
+                tr("Pill"),
+                said("Switched off, it only comes for notifications, codes and the volume", "Выключенная появляется только для уведомлений, кодов и громкости"),
+                cfg.bar.pill,
+                |c| c.bar.pill ^= true,
+            );
             l.section(tr("Apps"));
             l.toggle(tr("Middle-click to close an app"), tr("Closes all its windows instead of opening a new one"), cfg.bar.middle_click_closes, |c| c.bar.middle_click_closes ^= true);
             if let Some(q) = l.row(tr("App icon size"), "", 250.0) {
